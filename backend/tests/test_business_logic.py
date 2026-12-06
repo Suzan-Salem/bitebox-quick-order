@@ -1,6 +1,6 @@
-from datetime import datetime, timedelta, timezone
-from decimal import Decimal
 import unittest
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 
 from app.config import load_settings
 from app.logic import (
@@ -58,7 +58,7 @@ class TestBiteBoxBusinessLogic(unittest.TestCase):
             )
 
     def test_pickup_time_future_accepted_and_past_rejected(self):
-        now = datetime(2026, 12, 6, 10, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 12, 6, 10, 0, tzinfo=UTC)
         future = (now + timedelta(minutes=30)).isoformat()
         parsed = validate_pickup_time(future, now=now)
         self.assertGreater(parsed, now)

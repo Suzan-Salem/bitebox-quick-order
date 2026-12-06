@@ -1,7 +1,7 @@
-from contextlib import asynccontextmanager
-from decimal import Decimal
 import logging
 import sys
+from contextlib import asynccontextmanager
+from decimal import Decimal
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, status
@@ -84,10 +84,9 @@ def health_check():
             detail="Database pool is not initialized.",
         )
     try:
-        with db.connection() as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT 1;")
-                cur.fetchone()
+        with db.connection() as conn, conn.cursor() as cur:
+            cur.execute("SELECT 1;")
+            cur.fetchone()
     except Exception as exc:
         logger.error("Health check failed: %s", exc)
         raise HTTPException(
@@ -100,16 +99,15 @@ def health_check():
 
 @app.get("/menu")
 def get_menu():
-    with db.connection() as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
+    with db.connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
                 SELECT id, name, category, price, stock_qty, is_available, updated_at
                 FROM menu_items
                 ORDER BY id ASC;
                 """
-            )
-            rows = cur.fetchall()
+        )
+        rows = cur.fetchall()
 
     return [
         {
@@ -271,17 +269,16 @@ def create_order(payload: OrderCreateRequest):
 
 @app.get("/orders")
 def list_orders():
-    with db.connection() as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
+    with db.connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
                 SELECT id, customer_name, pickup_time, status, total_amount, created_at
                 FROM orders
                 ORDER BY id DESC
                 LIMIT 50;
                 """
-            )
-            rows = cur.fetchall()
+        )
+        rows = cur.fetchall()
 
     return [
         {
@@ -298,30 +295,29 @@ def list_orders():
 
 @app.get("/orders/{order_id}")
 def get_order(order_id: int):
-    with db.connection() as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
+    with db.connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
                 SELECT id, customer_name, pickup_time, status, total_amount, created_at
                 FROM orders
                 WHERE id = %s;
                 """,
-                (order_id,),
-            )
-            order = cur.fetchone()
-            if order is None:
-                raise HTTPException(status_code=404, detail="Order not found.")
+            (order_id,),
+        )
+        order = cur.fetchone()
+        if order is None:
+            raise HTTPException(status_code=404, detail="Order not found.")
 
-            cur.execute(
-                """
+        cur.execute(
+            """
                 SELECT oi.menu_item_id, mi.name, oi.quantity, oi.unit_price
                 FROM order_items oi
                 JOIN menu_items mi ON mi.id = oi.menu_item_id
                 WHERE oi.order_id = %s;
                 """,
-                (order_id,),
-            )
-            items = cur.fetchall()
+            (order_id,),
+        )
+        items = cur.fetchall()
 
     return {
         "order_id": order[0],

@@ -1,4 +1,5 @@
 from contextlib import contextmanager
+
 from psycopg2.pool import ThreadedConnectionPool
 
 SEED_MENU = [
