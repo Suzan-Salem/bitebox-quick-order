@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 -- ============================================
 -- BiteBox Quick-Order Database
 -- PostgreSQL 16
@@ -57,3 +58,6 @@ WHERE NOT EXISTS (
 );
 
 COMMIT;
+=======
+feat: add PostgreSQL database schema
+>>>>>>> 6fcf39c1daac877df2bf05e7cf850cdce69b3d12
