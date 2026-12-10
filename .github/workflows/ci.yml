@@ -104,8 +104,8 @@ jobs:
           context: ./backend
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/bitebox-api:${{ github.sha }}
-            ghcr.io/${{ github.repository_owner }}/bitebox-api:v1.0.0
+            ghcr.io/suzan-salem/bitebox-api:${{ github.sha }}
+            ghcr.io/suzan-salem/bitebox-api:v1.0.0
 
       - name: Run scripted mobile build artifact check
         run: bash scripts/check_mobile_artifact.sh
