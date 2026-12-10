@@ -19,8 +19,7 @@ def load_settings(env: dict[str, str] | None = None) -> Settings:
             "Set DATABASE_URL (e.g. postgresql://user:pass@db:5432/bitebox)."
         )
     if not (
-        database_url.startswith("postgresql://")
-        or database_url.startswith("postgres://")
+        database_url.startswith(("postgresql://", "postgres://"))
     ):
         raise ValueError(
             "FATAL CONFIG ERROR: DATABASE_URL is malformed. "

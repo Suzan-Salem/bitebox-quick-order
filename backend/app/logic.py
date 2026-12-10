@@ -1,5 +1,5 @@
-from datetime import datetime, timezone
-from decimal import Decimal, ROUND_HALF_UP
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_UP, Decimal
 
 
 class DomainError(Exception):
@@ -65,9 +65,9 @@ def validate_pickup_time(
     if not cleaned:
         raise InvalidPickupTimeError("Pickup time is required.")
 
-    reference_now = now or datetime.now(timezone.utc)
+    reference_now = now or datetime.now(UTC)
     if reference_now.tzinfo is None:
-        reference_now = reference_now.replace(tzinfo=timezone.utc)
+        reference_now = reference_now.replace(tzinfo=UTC)
 
     # Support either full ISO-8601 (e.g. 2026-12-06T10:30:00Z) or HH:MM today
     if len(cleaned) == 5 and ":" in cleaned:

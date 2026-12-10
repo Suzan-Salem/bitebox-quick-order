@@ -39,6 +39,6 @@ Complete each test below, paste your terminal output or GitHub Actions run link,
   ```
 
 ## Team Contribution Summary (3 Students)
-- **Student 1 (Name)**: Backend API, PostgreSQL schema, `SELECT ... FOR UPDATE` locking, unit tests.
-- **Student 2 (Name)**: Multi-stage `Dockerfile`, `docker-compose.yml`, branch protection, 3-stage GitHub Actions pipeline & GHCR.
-- **Student 3 (Name)**: MIT App Inventor mobile client (`BiteBox.aia`/`.apk`), `README.md`, 4-scenario verification log.
+- **Student 1 (SITI UMAIRAH NADHIRAH BINTI AZARULLAH )**: Backend API, PostgreSQL schema, `SELECT ... FOR UPDATE` locking, unit tests.
+- **Student 2 (Souzan Altahan)**: Multi-stage `Dockerfile`, `docker-compose.yml`, branch protection, 3-stage GitHub Actions pipeline & GHCR.
+- **Student 3 (DAARSHINI A/P JEEVAN)**: MIT App Inventor mobile client (`BiteBox.aia`/`.apk`), `README.md`, 4-scenario verification log.
