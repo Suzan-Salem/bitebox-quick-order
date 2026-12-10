@@ -6,14 +6,47 @@ from psycopg2.pool import ThreadedConnectionPool
 # Menu format:
 # (name, description, category, price, stock_qty, is_available)
 
+
 SEED_MENU = [
     (
-        "Menu Name",
-        "Menu Description",
-        "Category",
-        5.00,
-        20,
-        True,
+        "BiteBox Iced Latte",
+        "A smooth and refreshing iced coffee made with espresso and fresh milk.",
+        "Coffee",
+        12.90,
+        15,
+        True
+    ),
+    (
+        "Spanish Latte",
+        "A rich espresso-based coffee blended with creamy milk and sweet condensed milk.",
+        "Coffee",
+        14.50,
+        10,
+        True
+    ),
+    (
+        "Matcha Oat Latte",
+        "A creamy matcha drink blended with oat milk for a smooth and earthy flavour.",
+        "Non-Coffee",
+        15.00,
+        8,
+        True
+    ),
+    (
+        "Kaya Butter Croissant",
+        "A flaky golden croissant filled with fragrant kaya spread and creamy butter.",
+        "Pastry",
+        9.50,
+        5,
+        True
+    ),
+    (
+        "Signature Burnt Cheesecake",
+        "A rich and creamy baked cheesecake with a beautifully caramelized top.",
+        "Dessert",
+        16.00,
+        1,
+        True
     ),
 ]
 
