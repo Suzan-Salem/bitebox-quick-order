@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 -- ============================================
 -- BiteBox Quick-Order Database
 -- PostgreSQL 16
@@ -10,12 +10,25 @@ BEGIN;
 CREATE TABLE IF NOT EXISTS menu_items (
     id SERIAL PRIMARY KEY,
     name VARCHAR(120) NOT NULL UNIQUE,
+    description TEXT NOT NULL DEFAULT '',
     category VARCHAR(60) NOT NULL,
     price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
     stock_qty INTEGER NOT NULL CHECK (stock_qty >= 0),
     is_available BOOLEAN NOT NULL DEFAULT TRUE,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Support existing databases
+ALTER TABLE menu_items
+ADD COLUMN IF NOT EXISTS description TEXT;
+
+UPDATE menu_items
+SET description = ''
+WHERE description IS NULL;
+
+ALTER TABLE menu_items
+ALTER COLUMN description SET DEFAULT '',
+ALTER COLUMN description SET NOT NULL;
 
 -- 2. ORDERS TABLE
 CREATE TABLE IF NOT EXISTS orders (
@@ -57,7 +70,34 @@ WHERE NOT EXISTS (
     SELECT 1 FROM menu_items
 );
 
+-- 5. UPDATE MENU DESCRIPTIONS
+
+UPDATE menu_items
+SET description = CASE name
+
+    WHEN 'BiteBox Iced Latte' THEN
+        'Smooth espresso blended with fresh milk and served over ice for a refreshing coffee experience.'
+
+    WHEN 'Spanish Latte' THEN
+        'A rich espresso mixed with creamy milk and sweet condensed milk, creating a smooth and sweet coffee taste.'
+
+    WHEN 'Matcha Oat Latte' THEN
+        'Premium matcha blended with creamy oat milk, offering a smooth and refreshing earthy flavour.'
+
+    WHEN 'Kaya Butter Croissant' THEN
+        'A golden, flaky croissant filled with aromatic kaya coconut jam and creamy butter.'
+
+    WHEN 'Signature Burnt Cheesecake' THEN
+        'A rich and creamy cheesecake with a beautifully caramelized top and a soft, melt-in-your-mouth centre.'
+
+    ELSE description
+END
+WHERE name IN (
+    'BiteBox Iced Latte',
+    'Spanish Latte',
+    'Matcha Oat Latte',
+    'Kaya Butter Croissant',
+    'Signature Burnt Cheesecake'
+);
+
 COMMIT;
-=======
-feat: add PostgreSQL database schema
->>>>>>> 6fcf39c1daac877df2bf05e7cf850cdce69b3d12

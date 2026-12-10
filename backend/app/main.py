@@ -97,31 +97,41 @@ def health_check():
     return {"status": "ok", "database": "connected", "shop": "BiteBox"}
 
 
+
 @app.get("/menu")
 def get_menu():
     with db.connection() as conn, conn.cursor() as cur:
         cur.execute(
             """
-                SELECT id, name, category, price, stock_qty, is_available, updated_at
-                FROM menu_items
-                ORDER BY id ASC;
-                """
+            SELECT
+                id,
+                name,
+                description,
+                category,
+                price,
+                stock_qty,
+                is_available,
+                updated_at
+            FROM menu_items
+            ORDER BY id ASC;
+            """
         )
+
         rows = cur.fetchall()
 
     return [
         {
             "id": row[0],
             "name": row[1],
-            "category": row[2],
-            "price": float(row[3]),
-            "stock_qty": row[4],
-            "is_available": row[5],
-            "updated_at": row[6].isoformat(),
+            "description": row[2],
+            "category": row[3],
+            "price": float(row[4]),
+            "stock_qty": row[5],
+            "is_available": row[6],
+            "updated_at": row[7].isoformat(),
         }
         for row in rows
     ]
-
 
 @app.patch("/menu/{item_id}/availability")
 def update_availability(item_id: int, payload: AvailabilityUpdate):
