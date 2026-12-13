@@ -1,0 +1,7 @@
+routes: {
+  '/menu': (context) => const Scaffold(
+    body: Center(
+      child: Text('BiteBox Menu'),
+    ),
+  ),
+},
